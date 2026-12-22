@@ -24,4 +24,8 @@ chapters = [
     "chapters/12-telecom-room.md",
     "chapters/13-backbone.md",
     "chapters/14-data-hall.md",
+    "chapters/15-outside-plant.md",
+    "chapters/16-pol-housing.md",
+    "chapters/17-das.md",
+    "chapters/18-meeting-room.md",
 ]
