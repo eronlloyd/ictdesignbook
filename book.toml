@@ -1,0 +1,14 @@
+# What the book is and which chapters it has, in order. tools/build.py reads this file.
+
+title = "ictdesign by Example"   # working title
+subtitle = "Designing ICT infrastructure as code"
+author = "the ictdesign.dev contributors"
+year = 2026                      # the notice's year: the year of the book's release
+library = "ictdesign 0.6.0"      # the release every example runs against (pyproject.toml pins it)
+license = "CC BY 4.0"
+license_url = "https://creativecommons.org/licenses/by/4.0/"
+keywords = ["ictdesign", "ICT design", "structured cabling", "fiber optics"]
+
+chapters = [
+    "chapters/01-fiber-link.md",
+]

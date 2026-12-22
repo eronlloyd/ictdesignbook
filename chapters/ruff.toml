@@ -1,0 +1,4 @@
+# Code in the chapters is printed: ruff formats it to 75 characters, so with the ">>> "
+# prompt every line fits the page (tools/build.py checks 79).
+extend = "../pyproject.toml"
+line-length = 75

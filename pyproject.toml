@@ -1,0 +1,26 @@
+[project]
+name = "ictdesignbook"
+version = "0.0.0"
+description = "A book that teaches the ictdesign library, built from Markdown with pandoc and Typst."
+requires-python = ">=3.14"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "ictdesign[pdf,png]==0.6.0",
+    "pypandoc-binary>=1.17",
+    "typst>=0.15.2,<0.16",
+    "pypdf>=6",
+    "pytest>=9.2",
+    "ruff>=0.17",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
