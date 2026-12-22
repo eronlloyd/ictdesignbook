@@ -29,4 +29,7 @@ chapters = [
     "chapters/17-das.md",
     "chapters/18-meeting-room.md",
     "chapters/19-secured-door.md",
+    "chapters/20-pipeline.md",
+    "chapters/21-agent.md",
+    "chapters/22-exchange.md",
 ]
