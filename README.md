@@ -1,8 +1,10 @@
-# ictdesign by Example
+# Designing ICT Infrastructure as Code
+
+*An Introduction to Computational Design with Python and ictdesign*
 
 A book that teaches the [ictdesign](https://www.ictdesign.dev) library by using it: the core
 ideas first, then small projects, for readers who would rather learn from a book than from
-online tutorials. *ictdesign by Example* is a working title.
+online tutorials.
 
 The book is written in Markdown. One build makes a print PDF (PDF/A-2a and PDF/UA-1, typeset
 by [Typst](https://typst.app)) and an EPUB (by [pandoc](https://pandoc.org)), both from the

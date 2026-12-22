@@ -52,7 +52,7 @@
 
   // Title page
   page(numbering: none, header: none, footer: none)[
-    #set par(first-line-indent: 0em)
+    #set par(first-line-indent: 0em, justify: false)
     #v(30%)
     #text(size: 26pt, weight: "bold")[#title]
     #v(0.6em)
