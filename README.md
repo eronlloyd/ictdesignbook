@@ -25,6 +25,7 @@ A chapter is a Markdown file in `chapters/`, listed in order in `book.toml`.
 | `# Title {#sec-name}` | a numbered chapter; `##` and `###` are numbered sections |
 | a ` ```pycon ` block | a Python session that runs when the book builds; its output must match |
 | `<!-- output: d as name.svg -->` after a block | `figures/<chapter>/name.svg`, drawn from `d` |
+| `<!-- output: d as name.svg at 1:20 -->` | the same, placed in the 137 mm text block at a standard scale (or `fit`), text at least 2 mm; `at page` reduces a whole sheet to the text width |
 | `![Caption](figures/…/name.svg){#fig-name}` | a numbered figure, listed under Figures |
 | `: Caption {#tbl-name}` under a table | a numbered table, listed under Tables |
 | `[term]{.index}` or `[words]{.index term="main, sub"}` | an index entry for that page |

@@ -7,7 +7,7 @@ dependencies = []
 
 [dependency-groups]
 dev = [
-    "ictdesign[pdf,png]==0.6.0",
+    "ictdesign[dxf,pdf,png]==0.6.0",
     "pypandoc-binary>=1.17",
     "typst>=0.15.2,<0.16",
     "pypdf>=6",

@@ -64,7 +64,7 @@ is named by its [TIA-606]{.index} identifier:
 ...     (
 ...         Equipment("Switch A", "lc", ports=2),
 ...         cord,
-...         Part("lc-adapter", panel="1MC.AA01-40"),
+...         Part("lc-adapter", panel="1MC.AA01-10"),
 ...         link,
 ...         Part("lc-adapter", panel="2TR.AB01-40"),
 ...         cord,

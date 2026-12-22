@@ -35,7 +35,9 @@ ROOT = Path(__file__).resolve().parent.parent
 BUILD = ROOT / "build"
 FILTER = ROOT / "tools" / "book.lua"
 BLOCK = re.compile(r"^```pycon\n(.*?)^```\n", re.S | re.M)
-MARKER = re.compile(r"\s*<!-- output: (\w+) as ([\w.-]+\.svg) -->")
+MARKER = re.compile(r"\s*<!-- output: (\w+) as ([\w.-]+\.svg)(?: at ([^ ]+))? -->")
+TEXT_WIDTH_MM = 137.0  # the text block of templates/book.typ
+MIN_TEXT_MM = 2.0  # the smallest text a scaled figure prints, about 6 pt
 CODE_WIDTH = 79  # the longest line of code that fits the print page without wrapping
 PDF_NAME = "ictdesign-book.pdf"
 EPUB_NAME = "ictdesign-book.epub"
@@ -75,6 +77,7 @@ def run_chapter(path: Path, cfg: dict) -> Result:
         "license": cfg["license_url"],
         "source": cfg["library"],
     }
+    used: set[int] = set()
     for m in BLOCK.finditer(text):
         lineno = text.count("\n", 0, m.start()) + 1
         for i, line in enumerate(m.group(1).splitlines(), lineno + 1):
@@ -91,16 +94,45 @@ def run_chapter(path: Path, cfg: dict) -> Result:
         marker = MARKER.match(text, m.end())
         if not marker:
             continue
-        name, file = marker.groups()
+        used.add(marker.start(1))
+        name, file, at = marker.groups()
         value = globs.get(name)
         if value is not None and not isinstance(value, Drawing) and hasattr(value, "drawing"):
             value = value.drawing()
         if not isinstance(value, Drawing):
             failures.append(f"{path.name}:{lineno}: {name} is not a drawing")
             continue
+        if at:
+            value = on_page(value, at)
+            if value.view[2] > TEXT_WIDTH_MM + 0.5:
+                wide = f"{value.view[2]:.0f} mm wide; the page has {TEXT_WIDTH_MM:.0f}"
+                failures.append(f"{path.name}:{lineno}: {file} at {at} is {wide}")
         meta["title"] = value.title or file
         figures[ROOT / "figures" / path.stem / file] = svg_file(value, metadata=dict(meta))
+    for marker in MARKER.finditer(text):
+        if marker.start(1) not in used:
+            lineno = text.count("\n", 0, marker.start(1)) + 1
+            failures.append(f"{path.name}:{lineno}: the output marker must follow its "
+                            "code block directly")  # fmt: skip
     return Result(failures, figures)
+
+
+def on_page(d, at: str):
+    """The drawing as it prints in the text block, placed by the library's
+    ``draw.sheets.View``: at a standard scale (``1:20``) or the largest that fits (``fit``),
+    with its text no smaller than ``MIN_TEXT_MM``; or, for a whole sheet (``page``), reduced
+    to the text width as it is, the way a book shows a sheet in miniature."""
+    from ictdesign.draw import Drawing
+    from ictdesign.draw.sheets import View
+
+    page = Drawing(title=d.title, desc=d.desc, layers=dict(d.layers), styles=dict(d.styles))
+    box = (0.0, 0.0, TEXT_WIDTH_MM, 4 * TEXT_WIDTH_MM)
+    if at == "page":
+        items, _, placed = View(d, box, "NTS").place("metric", d.styles)
+        page.view = placed
+        return page.add(*items)
+    items, _, _ = View(d, box, at, min_text_mm=MIN_TEXT_MM).place("metric", d.styles)
+    return page.add(*items).fit(1.0)
 
 
 def chapters(cfg: dict) -> list[Path]:

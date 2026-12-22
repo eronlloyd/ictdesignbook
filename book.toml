@@ -11,4 +11,9 @@ keywords = ["ictdesign", "ICT design", "structured cabling", "fiber optics"]
 
 chapters = [
     "chapters/01-fiber-link.md",
+    "chapters/02-units.md",
+    "chapters/03-data.md",
+    "chapters/04-models.md",
+    "chapters/05-drawings.md",
+    "chapters/06-sheets.md",
 ]
