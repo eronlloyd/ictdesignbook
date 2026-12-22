@@ -16,4 +16,9 @@ chapters = [
     "chapters/04-models.md",
     "chapters/05-drawings.md",
     "chapters/06-sheets.md",
+    "chapters/07-fiber.md",
+    "chapters/08-copper.md",
+    "chapters/09-pathways.md",
+    "chapters/10-spaces.md",
+    "chapters/11-power.md",
 ]

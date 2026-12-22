@@ -140,7 +140,7 @@ working out the way a textbook would, as in figure [@fig-fiber-loss]:
 Two mated pairs cost more than 1.2 km of fiber. That's typical of short links: connectors,
 not distance, use most of the budget.
 
-## The power budget {#sec-power}
+## The power budget {#sec-power-budget}
 
 The transceivers decide how much loss the link can take. A [10GBASE-LR]{.index} module
 launches at least −8.2 dBm and needs at least −14.4 dBm at the receiver (typical data sheet

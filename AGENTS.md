@@ -16,9 +16,9 @@ uv run pytest -q
   drawing in a chapter or in `tools/`. If the library lacks something, note it as a library
   gap and propose it in eronlloyd/ictdesign.
 - Every figure is drawn by a block in its chapter: an `<!-- output: name as file.svg -->`
-  marker (optionally `at 1:20`, `at fit`, or `at page` for a whole sheet), then the image
-  with a caption and a `{#fig-…}` id. `tools/build.py figures` regenerates the figures;
-  never edit them by hand.
+  marker (optionally `at 1:20`, `at fit`, or `at width` for a diagram or sheet), then
+  the image with a caption and a `{#fig-…}` id. `tools/build.py figures` regenerates the
+  figures; never edit them by hand.
 - Keep code lines within 79 characters (`chapters/ruff.toml`), so they fit the page.
 - Put the unit in every quantity's name (`length_m`, `loss_db`), as the library does.
 - Never quote a standard's text or reproduce its tables: cite the document and clause.

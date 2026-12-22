@@ -195,7 +195,7 @@ the firm, the revision history and the sheet number.
 >>> t101 = pages[2]
 ```
 
-<!-- output: t101 as t-101.svg at page -->
+<!-- output: t101 as t-101.svg at width -->
 ![Sheet T-101: the plan of room 1MC at 1:50, with its view title at the lower left and the
 title block down the right edge.](figures/06-sheets/t-101.svg){#fig-t101}
 

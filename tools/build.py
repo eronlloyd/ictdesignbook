@@ -38,6 +38,7 @@ BLOCK = re.compile(r"^```pycon\n(.*?)^```\n", re.S | re.M)
 MARKER = re.compile(r"\s*<!-- output: (\w+) as ([\w.-]+\.svg)(?: at ([^ ]+))? -->")
 TEXT_WIDTH_MM = 137.0  # the text block of templates/book.typ
 MIN_TEXT_MM = 2.0  # the smallest text a scaled figure prints, about 6 pt
+TEXT_HEIGHT_MM = 170.0  # the most of the text block a figure may take
 CODE_WIDTH = 79  # the longest line of code that fits the print page without wrapping
 PDF_NAME = "ictdesign-book.pdf"
 EPUB_NAME = "ictdesign-book.epub"
@@ -120,14 +121,14 @@ def run_chapter(path: Path, cfg: dict) -> Result:
 def on_page(d, at: str):
     """The drawing as it prints in the text block, placed by the library's
     ``draw.sheets.View``: at a standard scale (``1:20``) or the largest that fits (``fit``),
-    with its text no smaller than ``MIN_TEXT_MM``; or, for a whole sheet (``page``), reduced
-    to the text width as it is, the way a book shows a sheet in miniature."""
+    with its text no smaller than ``MIN_TEXT_MM``; or, for a diagram or a whole sheet
+    (``width``), scaled to the text width as it is, text and all."""
     from ictdesign.draw import Drawing
     from ictdesign.draw.sheets import View
 
     page = Drawing(title=d.title, desc=d.desc, layers=dict(d.layers), styles=dict(d.styles))
-    box = (0.0, 0.0, TEXT_WIDTH_MM, 4 * TEXT_WIDTH_MM)
-    if at == "page":
+    box = (0.0, 0.0, TEXT_WIDTH_MM, TEXT_HEIGHT_MM)
+    if at == "width":
         items, _, placed = View(d, box, "NTS").place("metric", d.styles)
         page.view = placed
         return page.add(*items)

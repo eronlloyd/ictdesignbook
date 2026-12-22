@@ -191,7 +191,7 @@ Cable attenuation: 1 dB/km at 1310 and 1550 nm
 >>> sheet = catalog.spec_sheet(cord, cat, sheet="1 of 2")
 ```
 
-<!-- output: sheet as spec-sheet.svg at page -->
+<!-- output: sheet as spec-sheet.svg at width -->
 ![The supplier's spec sheet for the 3 m cord, drawn from its part number and the library's
 data.](figures/03-data/spec-sheet.svg){#fig-spec-sheet}
 
