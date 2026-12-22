@@ -21,4 +21,7 @@ chapters = [
     "chapters/09-pathways.md",
     "chapters/10-spaces.md",
     "chapters/11-power.md",
+    "chapters/12-telecom-room.md",
+    "chapters/13-backbone.md",
+    "chapters/14-data-hall.md",
 ]
