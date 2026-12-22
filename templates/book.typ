@@ -24,6 +24,9 @@
   if starts.len() == 0 { none } else { starts.last().body }
 }
 
+// Whether the pages are in the appendices, which are lettered instead of numbered.
+#let in-appendix = state("in-appendix", false)
+
 #let is-chapter-start() = {
   query(heading.where(level: 1)).any(h => h.location().page() == here().page())
 }
@@ -38,6 +41,7 @@
   library: "",
   keywords: (),
   chapters: (),
+  appendices: (),
 ) = {
   set document(title: title, author: author, keywords: keywords, description: notice)
   set text(font: "Libertinus Serif", size: 10pt, lang: "en", region: "us", fill: ink)
@@ -88,7 +92,10 @@
 
   // Body
   set heading(numbering: "1.1")
-  set figure(numbering: n => numbering("1.1", counter(heading).get().first(), n))
+  set figure(numbering: n => {
+    let style = if in-appendix.get() { "A.1" } else { "1.1" }
+    numbering(style, counter(heading).get().first(), n)
+  })
   set figure.caption(separator: [. ])
   show figure.caption: set text(size: 9pt)
   show figure.where(kind: table): set figure.caption(position: top)
@@ -98,7 +105,8 @@
     counter(figure.where(kind: table)).update(0)
     v(18%)
     if it.numbering != none {
-      text(size: 11pt, fill: luma(35%))[Chapter #counter(heading).display("1")]
+      let label = if in-appendix.get() { [Appendix] } else { [Chapter] }
+      text(size: 11pt, fill: luma(35%))[#label #counter(heading).display(it.numbering)]
       v(0.3em)
     }
     block(text(size: 22pt, weight: "bold", it.body))
@@ -125,6 +133,14 @@
   counter(page).update(1)
 
   for c in chapters { c }
+
+  // Back matter: the appendices, lettered
+  if appendices.len() > 0 {
+    in-appendix.update(true)
+    counter(heading).update(0)
+    set heading(numbering: "A.1")
+    for a in appendices { a }
+  }
 
   // Back matter: the index
   pagebreak(weak: true, to: "odd")

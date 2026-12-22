@@ -137,7 +137,8 @@ def on_page(d, at: str):
 
 
 def chapters(cfg: dict) -> list[Path]:
-    return [ROOT / c for c in cfg["chapters"]]
+    """The chapters, then the appendices, in book order."""
+    return [ROOT / c for c in [*cfg["chapters"], *cfg.get("appendices", [])]]
 
 
 def check(cfg: dict, write: bool) -> int:
@@ -187,6 +188,8 @@ def pdf(cfg: dict) -> Path:
     for path in chapters(cfg):
         (out / f"{path.stem}.typ").write_text(typst_chapter(path), encoding="utf-8")
         names.append(f"include {typst_str(f'/build/typst/{path.stem}.typ')}")
+    n = len(cfg["chapters"])
+    body, back = names[:n], names[n:]
     keywords = ", ".join(typst_str(k) for k in [*cfg["keywords"], notice(cfg)])
     main = BUILD / "book.typ"
     main.write_text(
@@ -200,7 +203,8 @@ def pdf(cfg: dict) -> Path:
         f"  license-url: {typst_str(cfg['license_url'])},\n"
         f"  library: {typst_str(cfg['library'])},\n"
         f"  keywords: ({keywords},),\n"
-        f"  chapters: ({', '.join(names)},),\n"
+        f"  chapters: ({', '.join(body)},),\n"
+        f"  appendices: ({''.join(a + ', ' for a in back)}),\n"
         ")\n",
         encoding="utf-8",
     )
@@ -229,14 +233,18 @@ def epub(cfg: dict) -> Path:
 
     BUILD.mkdir(exist_ok=True)
     target = BUILD / EPUB_NAME
-    pypandoc.convert_file(
-        [str(p) for p in chapters(cfg)],
+    # One text in book order: convert_file would sort a list of files by name, which puts
+    # appendices/ before chapters/.
+    source = "\n\n".join(p.read_text(encoding="utf-8") for p in chapters(cfg))
+    pypandoc.convert_text(
+        source,
         "epub3",
         format="markdown",
         outputfile=str(target),
         extra_args=[
             f"--lua-filter={FILTER}",
             "-M", "target=epub",
+            "-M", f"chapters={len(cfg['chapters'])}",
             "-M", f"title={cfg['title']}",
             "-M", f"subtitle={cfg['subtitle']}",
             "-M", f"author={cfg['author']}",

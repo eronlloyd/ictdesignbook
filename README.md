@@ -20,7 +20,8 @@ uv run pytest -q
 
 ## Writing a chapter
 
-A chapter is a Markdown file in `chapters/`, listed in order in `book.toml`.
+A chapter is a Markdown file in `chapters/`, listed in order in `book.toml`; an appendix is one in
+`appendices/`, listed under `appendices`, and is lettered A, B, C… after the last chapter.
 
 | You write | You get |
 | --- | --- |

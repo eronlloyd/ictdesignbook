@@ -18,6 +18,7 @@ the same as in print.
 
 local target = "typst"
 local chapter = 1
+local chapters = math.huge -- how many chapters come before the appendices (EPUB only)
 local numbers = {} -- id -> "1.2" (EPUB only)
 
 local function typst_string(s)
@@ -33,6 +34,14 @@ local function is_ref(id)
   return id:match("^fig%-") or id:match("^tbl%-") or id:match("^sec%-")
 end
 
+-- A chapter's number as printed: 1, 2… for chapters, then A, B… for the appendices.
+local function label(n)
+  if n > chapters then
+    return string.char(64 + n - chapters)
+  end
+  return tostring(n)
+end
+
 -- EPUB: number sections (level 2 and below within the chapter), figures and tables.
 local function number_all(doc)
   local section = {}
@@ -44,7 +53,7 @@ local function number_all(doc)
         chapter = chapter + 1
         section, fig, tbl = {}, 0, 0
         if block.identifier ~= "" then
-          numbers[block.identifier] = tostring(chapter)
+          numbers[block.identifier] = label(chapter)
         end
       else
         local depth = block.level - 1
@@ -52,7 +61,7 @@ local function number_all(doc)
         for i = depth + 1, 6 do
           section[i] = nil
         end
-        local parts = { tostring(chapter) }
+        local parts = { label(chapter) }
         for i = 1, depth do
           parts[#parts + 1] = tostring(section[i] or 0)
         end
@@ -63,12 +72,12 @@ local function number_all(doc)
     elseif block.t == "Figure" then
       fig = fig + 1
       if block.identifier ~= "" then
-        numbers[block.identifier] = chapter .. "." .. fig
+        numbers[block.identifier] = label(chapter) .. "." .. fig
       end
     elseif block.t == "Table" then
       tbl = tbl + 1
       if block.identifier ~= "" then
-        numbers[block.identifier] = chapter .. "." .. tbl
+        numbers[block.identifier] = label(chapter) .. "." .. tbl
       end
     end
   end
@@ -77,6 +86,9 @@ end
 local function Meta(meta)
   if meta.target then
     target = pandoc.utils.stringify(meta.target)
+  end
+  if meta.chapters then
+    chapters = tonumber(pandoc.utils.stringify(meta.chapters))
   end
 end
 

@@ -28,7 +28,7 @@ def test_every_example_runs_and_every_figure_is_current():
     assert build.check(CFG, write=False) == 0
 
 
-@pytest.mark.parametrize("chapter", CFG["chapters"])
+@pytest.mark.parametrize("chapter", [str(p.relative_to(ROOT)) for p in build.chapters(CFG)])
 def test_american_spelling(chapter):
     text = (ROOT / chapter).read_text(encoding="utf-8")
     assert not BRITISH.findall(text)
