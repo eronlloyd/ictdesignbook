@@ -1,0 +1,42 @@
+# What the book is and which chapters it has, in order. tools/build.py reads this file.
+
+title = "Designing ICT Infrastructure as Code"
+subtitle = "An Introduction to Computational Design with Python and ictdesign"
+author = "the ictdesign.dev contributors"
+year = 2026                      # the notice's year: the year of the book's release
+library = "ictdesign 0.6.0"      # the release every example runs against (pyproject.toml pins it)
+license = "CC BY 4.0"
+license_url = "https://creativecommons.org/licenses/by/4.0/"
+keywords = ["ictdesign", "ICT design", "structured cabling", "fiber optics"]
+
+chapters = [
+    "chapters/01-fiber-link.md",
+    "chapters/02-units.md",
+    "chapters/03-data.md",
+    "chapters/04-models.md",
+    "chapters/05-drawings.md",
+    "chapters/06-sheets.md",
+    "chapters/07-fiber.md",
+    "chapters/08-copper.md",
+    "chapters/09-pathways.md",
+    "chapters/10-spaces.md",
+    "chapters/11-power.md",
+    "chapters/12-telecom-room.md",
+    "chapters/13-backbone.md",
+    "chapters/14-data-hall.md",
+    "chapters/15-outside-plant.md",
+    "chapters/16-pol-housing.md",
+    "chapters/17-das.md",
+    "chapters/18-meeting-room.md",
+    "chapters/19-secured-door.md",
+    "chapters/20-pipeline.md",
+    "chapters/21-agent.md",
+    "chapters/22-exchange.md",
+]
+
+appendices = [
+    "appendices/a-install.md",
+    "appendices/b-standards.md",
+    "appendices/c-glossary.md",
+    "appendices/d-answers.md",
+]

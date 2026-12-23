@@ -1,0 +1,30 @@
+name: Book
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - name: Run every example and check the figures are current
+        run: uv run python tools/build.py check
+      - run: uv run pytest -q
+      - name: Build the print PDF and the EPUB
+        run: uv run python tools/build.py all
+      - uses: actions/upload-artifact@v4
+        with:
+          name: book
+          path: |
+            build/ictdesign-book.pdf
+            build/ictdesign-book.epub
